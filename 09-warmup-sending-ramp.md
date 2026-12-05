@@ -1,10 +1,14 @@
-# Warm-up ↔ Sending Ramp (Post Day-14)
+# Warm-up ↔ Sending Ramp (Launch only)
+
+**Dual ramp applies only at inbox launch** (first cold after ~14 days warm-up). Once an inbox has finished the step-up to **15 cold / 20 warm-up**, it stays there — do **not** re-run dual ramp on mature Google / Premium / M365 inboxes.
 
 After ~14 days of warm-up, do **not** slam full cold volume. Preserve the volume the inbox already earned by **trading warm-up down as cold sending comes up**.
 
-## Target practice (Google / Premium subdomain / M365 → 15/day cold)
+## Target practice (Google / Premium subdomain / real M365 → 15/day cold)
 
-This is a **temporary ramp**, not a permanent PI cap. Fully ramped healthy Google/PI inboxes send **15 cold/day**.
+Launch-only temporary ramp. Fully ramped healthy Google/PI (and real M365 when tested) send **15 cold/day**.
+
+**Not Azure.** Current Outlook/MX “Outlook” sending accounts in ZS PlusVibe are **Azure** (Inbox Kit), not Microsoft 365 — treat them under Azure rules, not this dual ramp.
 
 Assume warm-up has already been at **15–20/day** for ~14 days.
 
@@ -24,8 +28,10 @@ Assume warm-up has already been at **15–20/day** for ~14 days.
 
 - Jumping straight to **15 cold/day** after warm-up
 - Starting **5 cold/day** but **leaving warm-up untouched** at 15–20 (combined spike above proven volume)
+- Re-running dual ramp on **already launched** mature inboxes
+- Applying this ramp to **Azure** Outlook senders
 
-If you fail the dual ramp, you are overloading a young inbox even when “only” sending 5 cold on top of full warm-up.
+If you fail the dual ramp at launch, you are overloading a young inbox even when “only” sending 5 cold on top of full warm-up.
 
 ---
 

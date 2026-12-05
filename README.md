@@ -22,5 +22,16 @@ Company brain for outbound deliverability, campaign health, and sending infrastr
 - Bounce **> 2%/day** or **any spam complaint** → recovery ≥ 7 days → then Standby
 - 7-day domain **total** reply including OOO **< 2%** → swap (2% is not human-only)
 - Standby **≥ 50%** of active (ideal **100%**); rotate every **2 weeks**
-- After warm-up: dual ramp — don’t slam 15 cold or stack cold on full warm-up
+- After warm-up: **launch-only** dual ramp — don’t slam 15 cold or stack cold on full warm-up; do not re-ramp mature inboxes
+- **Azure ≠ M365** — ZS Outlook senders today are Azure (prefer 0 cold); real M365 is a separate stack to test
 - **PCPL** = sends ÷ positives (**lower is better**): under 400–500 exceptional; up to 1,500–2,000 max sustainable; above 2,000 not sustainable
+
+## Research method (every performance ask)
+
+When researching ZS performance or recommending volume / offer / infra moves, pull **PlusVibe live data** — do not answer from SOP text alone:
+
+1. Active campaigns + ICP / angle under test (campaign names, sequences)
+2. Recipient ESP mix (% Google vs Outlook/Microsoft vs SMTP/other) on the lists being worked
+3. Sender stack mix (Google / Premium / Good / **Azure vs real M365**)
+4. Compare **all-time / historical**, **last 30 days**, and **last 7 days** (sends, total RR incl OOO, bounce, positives, PCPL)
+5. Form opinions from those windows + ESP/ICP context, then map to SOP thresholds

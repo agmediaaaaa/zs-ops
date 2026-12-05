@@ -28,9 +28,9 @@ Warm-up keeps sending behavior stable for the life of the inbox.
 
 ## 5. Ramping a new domain in a few days
 
-Default warm-up before serious sending is **~14 days** (Google / M365 / Premium subdomain), then the **dual ramp** in `09` (cut warm-up as cold rises) until cold hits **15/day**. Good Inboxes under 14 days = warm only; after that enterprise ramp **+4–5 every other day** from 15–20 toward ~190. The goal is stable inbox placement, not fast scaling.
+Default warm-up before serious sending is **~14 days** (Google / real M365 / Premium subdomain), then a **launch-only dual ramp** in `09` (cut warm-up as cold rises) until cold hits **15/day**. Dual ramp is **not** ongoing — mature inboxes stay at 15/20. Good Inboxes under 14 days = warm only; after that enterprise ramp **+4–5 every other day** from 15–20 toward ~190. **Azure ≠ M365** — ZS Outlook senders today are Azure; do not apply the Google/M365 dual ramp to them.
 
-**Do:** respect the ramp. Do not jump to 15 cold/day or stack cold on full warm-up.
+**Do:** respect the launch ramp. Do not jump to 15 cold/day or stack cold on full warm-up. Do not re-ramp healthy mature inboxes.
 
 ## 6. Running every inbox on 1 provider
 

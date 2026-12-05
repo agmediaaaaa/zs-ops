@@ -7,9 +7,9 @@ Primary suppliers. Pair with ESP matching (`04-esp-matching.md`) and defaults (`
 | Sender type | Stance |
 |---|---|
 | **Google Workspace** | Best default wherever the route table allows |
-| **Microsoft 365** | Best for Microsoft recipients; ZS wants to test this next (not fully tested yet) |
+| **Microsoft 365** | Best for Microsoft recipients; ZS wants to buy/test **real M365** next (not fully tested yet) |
 | **SMTP** | Not in production today. If needed: **ND Media / ND Inboxes** had decent past results; plan **15–20/day** |
-| **Azure** | Worst in every case ZS has run — **do not buy** |
+| **Azure** | Worst in every case ZS has run — **do not buy**. ZS Inbox Kit “Outlook” senders today **are Azure**, not M365 |
 
 ## What we actually pay
 

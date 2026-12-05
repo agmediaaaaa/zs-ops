@@ -63,7 +63,7 @@ Current gap: ZS often has **no standby** and does not rotate. Closing that gap i
 
 Minimum fields per domain:
 
-- Domain + sender type (Google / M365 / SMTP / Azure)
+- Domain + sender type (Google / real M365 / SMTP / Azure — **do not label Azure as M365**)
 - Provider (Premium / Inbox Kit / Good Inboxes / other)
 - State (Ramp / Active / Standby / Recovery / Retired)
 - Inboxes on domain

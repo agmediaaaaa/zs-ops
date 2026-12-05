@@ -9,8 +9,8 @@ Work in order. Defaults live in [`07-zs-infra-defaults.md`](07-zs-infra-defaults
 | Input | ZS default / source |
 |---|---|
 | Client daily minimum | **1,500–2,000 sends / day / client** (bare minimum) |
-| Lead ESP mix | From that client’s TAM — no global %; Outlook-heavy → more M365, Google-heavy → more Google |
-| Safe sends / inbox / day | Google **15**, M365 **15**, SMTP **15–20**, Good enterprise ramp to **~190**, Azure avoid |
+| Lead ESP mix | From that client’s TAM **and live PlusVibe recipient provider mix** (Google vs Outlook vs other) — no guessed global %; Outlook-heavy → buy **real M365**, Google-heavy → more Google |
+| Safe sends / inbox / day | Google **15**, real M365 **15**, SMTP **15–20**, Good enterprise ramp to **~190**, Azure avoid (**ZS Outlook senders today = Azure**, not M365) |
 | Inboxes / domain | Google regular **3**, M365 **2–3**, Premium subdomain pack **~30**, Good enterprise **1** |
 | Domain unit cost | **$14** (.com forecast) |
 | Inbox unit cost | Premium **$3.50**, Inbox Kit **~$3**, Good **~$15** |
