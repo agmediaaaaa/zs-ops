@@ -31,7 +31,7 @@ ZS does not fully run this tracker yet — this SOP is the operating model to im
 
 | Signal | Action |
 |---|---|
-| **7-day total reply rate < 2%** | Pull domain from active → standby replacement if available → order replenishment if not |
+| **7-day total reply rate < 2%** (OOO + human) | Pull domain from active → standby replacement if available → order replenishment if not |
 | **Bounce > 2% in a day** | Domain → **recovery immediately** |
 | **Sharp bounce spike** (even before a full-day close) | Same — recovery now |
 | **Any spam complaint** | Same — recovery now |
@@ -68,7 +68,7 @@ Minimum fields per domain:
 - State (Ramp / Active / Standby / Recovery / Retired)
 - Inboxes on domain
 - Sends (1d / 7d)
-- Replies (1d / 7d) + **7-day total reply rate**
+- Replies (1d / 7d) + **7-day total reply rate (OOO included — this is the 2% metric)**
 - Bounces (1d / 7d) + bounce % + hard vs sender split
 - Last rotation date
 - Notes (fingerprint, DNS, list issues)
@@ -76,14 +76,14 @@ Minimum fields per domain:
 Daily ops glance:
 
 1. Any domain bounce **> 2% today**? → Recovery
-2. Any Active domain **7-day reply < 2%**? → Swap
+2. Any Active domain **7-day total reply (w/ OOO) < 2%**? → Swap
 3. Standby count enough for next rotation?
 4. Any Recovery domain hitting day 7+ with stable signals (and no fresh complaints)? → **Standby**
 5. Standby ≥ **50%** of Active (ideal **100%**)?
 
 ---
 
-## Swap playbook (when 7-day reply < 2%)
+## Swap playbook (when 7-day total reply incl. OOO < 2%)
 
 1. Stop assigning new volume to that domain
 2. Move volume to **Standby** domains matched by ESP (Google→Google, etc.)

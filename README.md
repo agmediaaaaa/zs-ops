@@ -20,7 +20,7 @@ Company brain for outbound deliverability, campaign health, and sending infrastr
 - Google preferred where the route table allows; **Azure do not buy**
 - Per-client **dedicated** fleet; floor **1,500–2,000 sends/day**
 - Bounce **> 2%/day** or **any spam complaint** → recovery ≥ 7 days → then Standby
-- 7-day domain reply **< 2%** → swap
+- 7-day domain **total** reply including OOO **< 2%** → swap (2% is not human-only)
 - Standby **≥ 50%** of active (ideal **100%**); rotate every **2 weeks**
 - After warm-up: dual ramp — don’t slam 15 cold or stack cold on full warm-up
 - **PCPL** = sends ÷ positives (**lower is better**): under 400–500 exceptional; up to 1,500–2,000 max sustainable; above 2,000 not sustainable

@@ -11,7 +11,7 @@ Work in order. Defaults live in [`07-zs-infra-defaults.md`](07-zs-infra-defaults
 | Client daily minimum | **1,500–2,000 sends / day / client** (bare minimum) |
 | Lead ESP mix | From that client’s TAM — no global %; Outlook-heavy → more M365, Google-heavy → more Google |
 | Safe sends / inbox / day | Google **15**, M365 **15**, SMTP **15–20**, Good enterprise ramp to **~190**, Azure avoid |
-| Inboxes / domain | Google regular **3**, M365 **2–3**, Google subdomain pack **13**, Good enterprise **1** |
+| Inboxes / domain | Google regular **3**, M365 **2–3**, Premium subdomain pack **~30**, Good enterprise **1** |
 | Domain unit cost | **$14** (.com forecast) |
 | Inbox unit cost | Premium **$3.50**, Inbox Kit **~$3**, Good **~$15** |
 | Replenishment lag | **~17 days** with no standby; **next day** with standby |
@@ -32,7 +32,7 @@ usable_daily_sends =
 
 # Examples with ZS defaults
 # regular Google/M365 domain: 3 × 15 = 45/day
-# Google subdomain pack:     13 × 15 = 195/day
+# Premium subdomain pack:    ~30 × 15 ≈ 450/day
 # Good enterprise (full):    1 × 190 = 190/day
 ```
 
@@ -134,7 +134,7 @@ If bounce data is missing, label the metric **cost per 1k sent**.
 | Trigger | Action |
 |---|---|
 | New client / volume up | Buy ESP-shaped capacity early enough for ramp |
-| 7-day domain reply **< 2%** | Swap to standby; reorder if buffer thin |
+| 7-day domain **total** reply (OOO + human) **< 2%** | Swap to standby; reorder if buffer thin |
 | Bounce **> 2%/day**, spike, or **any spam complaint** | Domain → recovery ≥ 7 days → then **Standby** if healthy |
 | Rotation every **2 weeks** | Needs standby or you go dark |
 | No standby today | Expect **~17 days** (1–3 day upload + 14 day warm-up) to usable |

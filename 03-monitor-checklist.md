@@ -14,7 +14,7 @@ Watch these on a schedule. Numbers beat vibes. Placement tests are secondary.
 
 | Metric | Threshold | Action |
 |---|---|---|
-| 7-day total reply rate | **< 2%** | Swap domain — do not wait for the campaign to die |
+| 7-day total reply rate (OOO + human) | **< 2%** | Swap domain — do not wait for the campaign to die. **2% means including OOO**, not human-only |
 | Bounce rate (daily) | **> 2%** | Domain → **recovery immediately**; no outreach ≥ **7 days** |
 | Bounce spike (intra-day) | Sharp jump | Same recovery rule — don’t wait for day close |
 | Spam complaint | **Any** | Domain → recovery (same as bounce pull) |
@@ -54,7 +54,7 @@ Passing a placement test does **not** prove real-world inboxing. Trust live repl
 ## Weekly pass (minimum)
 
 1. Domain health vs sender health — any hidden decay?
-2. Any domain under 2% 7-day total reply? → swap
+2. Any domain under 2% 7-day total reply (OOO included)? → swap
 3. Any domain bounce > 2% today (or spike)? → recovery ≥ 7 days
 4. Warm-up still on for live inboxes?
 5. Provider concentration / Azure creeping in?

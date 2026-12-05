@@ -10,9 +10,9 @@ Sender stats hide domain-level decay that tanks a campaign.
 
 ## 2. Waiting for a campaign to suffer before swapping domains
 
-The 7-day total reply rate already told you to swap the day it dropped under **2%**.
+The 7-day **total** reply rate (OOO + human replies) already told you to swap the day it dropped under **2%**.
 
-**Do:** swap when the 7-day total reply rate falls under 2%. Do not wait for the whole campaign to collapse.
+**Do:** swap when the 7-day total reply rate (including OOO) falls under 2%. Do not wait for the whole campaign to collapse.
 
 ## 3. Swapping words with synonyms when copy gets fingerprinted
 
@@ -28,7 +28,7 @@ Warm-up keeps sending behavior stable for the life of the inbox.
 
 ## 5. Ramping a new domain in a few days
 
-Default warm-up before serious sending is **~14 days** (Google / M365), then the **dual ramp** in `09` (cut warm-up as cold rises). Good Inboxes enterprise: **+4–5 every other day** from 15–20 toward ~190. The goal is stable inbox placement, not fast scaling.
+Default warm-up before serious sending is **~14 days** (Google / M365 / Premium subdomain), then the **dual ramp** in `09` (cut warm-up as cold rises) until cold hits **15/day**. Good Inboxes under 14 days = warm only; after that enterprise ramp **+4–5 every other day** from 15–20 toward ~190. The goal is stable inbox placement, not fast scaling.
 
 **Do:** respect the ramp. Do not jump to 15 cold/day or stack cold on full warm-up.
 

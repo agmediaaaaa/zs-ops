@@ -23,7 +23,7 @@ Primary suppliers. Pair with ESP matching (`04-esp-matching.md`) and defaults (`
 ## Premium Inboxes
 
 - Site: [premiuminboxes.com](https://premiuminboxes.com/)
-- Current ZS pattern: Google **subdomain setup** (~13 inboxes / root domain, each on its own subdomain), **15 sends/day per inbox**
+- Current ZS pattern: Google **subdomain setup** (~**30 inboxes** / root setup across subdomains), **15 sends/day per inbox** after dual ramp
 - Also sells M365 at the same **$3.50** — use when we stand up Microsoft-heavy capacity
 - Regular (non-subdomain) Google packing at ZS: **3 inboxes / domain**
 
