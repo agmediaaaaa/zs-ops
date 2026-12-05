@@ -53,5 +53,9 @@ Passing a placement test does **not** prove real-world inboxing. Trust live repl
 3. Bounce rate over 2% anywhere?
 4. Warm-up still on for live inboxes?
 5. Provider concentration risk?
-6. List quality / bounce mix trending the wrong way?
-7. Only then: offer / copy / angle questions via the diagnostics map
+6. ESP matching — volume aligned to Best sender types? Any Azure on Avoid rows?
+7. Standby buffer healthy enough for a domain swap without stopping sends?
+8. List quality / bounce mix trending the wrong way?
+9. Only then: offer / copy / angle questions via the diagnostics map
+
+Infrastructure sizing and buy lists live in [`05-infrastructure-forecasting.md`](05-infrastructure-forecasting.md).

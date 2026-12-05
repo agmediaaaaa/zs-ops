@@ -38,6 +38,8 @@ When that provider changes enforcement, outbound stops instead of shifting volum
 
 **Do:** split sending across providers so one enforcement change cannot kill volume.
 
+Also apply **ESP matching** (`04-esp-matching.md`): Google is best where allowed; Azure is worst and sits on Avoid for Google Workspace + custom/self-hosted.
+
 ## 7. Calendar links and attachments in email 1
 
 More trust friction and worse deliverability.
