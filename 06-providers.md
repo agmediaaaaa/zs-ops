@@ -1,50 +1,52 @@
 # Inbox Providers (ZS)
 
-Primary suppliers for sending infrastructure. Use with ESP matching (`04-esp-matching.md`) and forecasting (`05-infrastructure-forecasting.md`).
+Primary suppliers. Pair with ESP matching (`04-esp-matching.md`) and defaults (`07-zs-infra-defaults.md`).
 
-Public pricing moves — treat numbers below as **starting references**, then overwrite with the live quote before you buy.
-
-## Ranking by mailbox type (ZS)
+## Ranking by mailbox type
 
 | Sender type | Stance |
 |---|---|
 | **Google Workspace** | Best default wherever the route table allows |
-| **Microsoft 365** | Best for Microsoft recipients; also-works elsewhere when table says so |
-| **SMTP** | Best/also-works per route table (with Google on Workspace/custom) |
-| **Azure** | Worst overall — Avoid on Google Workspace + custom; only a budget fallback for Microsoft business |
+| **Microsoft 365** | Best for Microsoft recipients; ZS wants to test this next (not fully tested yet) |
+| **SMTP** | Also-works per route table; plan **15–20/day** |
+| **Azure** | Worst in every case ZS has run — **do not buy** |
+
+## What we actually pay
+
+| Provider | ZS cost | What we use it for |
+|---|---|---|
+| **Premium Inboxes** | **$3.50 / inbox / mo** (Google + M365, including subdomain setup) | **Main fleet today** — mostly Google subdomain packs |
+| **Inbox Kit** | **~$3.00 / inbox / mo** | Secondary / available Google + M365 path (skip their Azure) |
+| **Good Inboxes** | **~$15.00 / inbox / mo** | Enterprise Google — 1 inbox/domain, ramp toward **~190/day**; ordered for testing |
+| **Domains (.com)** | **$13–14** (forecast at **$14**) | Always include in procurement math |
 
 ## Premium Inboxes
 
 - Site: [premiuminboxes.com](https://premiuminboxes.com/)
-- What they sell: official **Google Workspace** and **Microsoft 365** inboxes; done-for-you DNS / sequencer upload / warm-up handoff; replacement inboxes
-- Fit: primary for Google + M365 when you want managed setup
-- Watch: bring-your-own domains on their standard flow; confirm current per-inbox price on the live pricing page before forecasting
+- Current ZS pattern: Google **subdomain setup** (~13 inboxes / root domain, each on its own subdomain), **15 sends/day per inbox**
+- Also sells M365 at the same **$3.50** — use when we stand up Microsoft-heavy capacity
+- Regular (non-subdomain) Google packing at ZS: **3 inboxes / domain**
 
-Reference ballpark (public list, subject to change): roughly **~$2.80–$3.50 / inbox / mo** by volume tier.
-
-## Inbox Kit (Inboxkit)
+## Inbox Kit
 
 - Site: [inboxkit.com](https://www.inboxkit.com/)
-- What they sell: **Google Workspace**, **Microsoft 365**, and **Azure** mailboxes; DNS automation; warmup; monitoring; sequencer export
-- Fit: Google + M365 capacity; Azure SKUs exist but ZS should almost never buy them (ESP table + Azure-worst rule)
-- Watch: Azure is billed per tenant — cheap unit math is not a reason to violate Avoid rows
-
-Reference ballpark (public list, subject to change): Google/M365 about **~$2.50–$3.00 / mailbox / mo**; Azure about **~$30 / tenant / mo**.
+- Cheaper per-inbox path (~$3)
+- Offers Azure — **ignore Azure SKUs** for ZS buys
 
 ## Good Inboxes
 
 - Site: [goodinboxes.com](https://www.goodinboxes.com/)
-- What they sell: **pre-warmed Google Workspace** inboxes (domains + auth + warmup handled); ready-to-send / pre-order flows into sequencers
-- Fit: Google capacity with less ramp wait — useful when forecasting shows volume before a fresh 2-week ramp would finish
-- Watch: Google-oriented inventory; still apply personal-Gmail → Google-only routing when allocating
+- Enterprise Google: start **15–20/day**, ramp over **~6 weeks** to **~190/day**, **1 inbox per domain**
+- Use when you need high per-inbox Google capacity after ramp — not as a reason to skip ESP matching
 
-## How to pick for a buy
+## Buy decision order
 
-1. Segment demand by recipient ESP → required sender types.
-2. Prefer **Google** for every row where Best/Also-works includes it.
-3. Buy **M365** to cover Microsoft business + personal Outlook Best routes.
-4. Use **Good Inboxes** when you need Google that is already warmed.
-5. Use **Premium Inboxes** / **Inbox Kit** for ongoing Google + M365 fleet.
-6. Do **not** buy Azure to “fill volume” against personal Gmail, Google Workspace, or custom/self-hosted leads.
+1. Segment TAM by recipient ESP → required sender types
+2. Prefer Google where allowed; add M365 when Outlook/Microsoft is material (ZS priority test)
+3. Default replenishment vendor: **Premium Inboxes** unless Good Inboxes enterprise capacity is the point
+4. Never fill gaps with Azure
+5. Always price domains at **~$14** in the forecast unless you have a live quote
 
-Update this file when ZS locks preferred SKUs, real unit costs, or a default inboxes-per-domain / sends-per-day table.
+## Sequencer
+
+Upload / send through **PlusVibe**. No hard cap on domains or inboxes per workspace — capacity is limited by health, ESP mix, and ramp, not by an arbitrary workspace ceiling.

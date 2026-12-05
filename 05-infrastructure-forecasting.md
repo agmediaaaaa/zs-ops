@@ -1,78 +1,66 @@
 # Infrastructure Forecasting
 
-The planner answers: can we send the required volume safely this month, with the right ESP mix, enough standby, and a clear buy list?
+The planner answers: can we hit client daily volume safely, with the right ESP mix, enough standby, and a clear buy list?
 
-Work the sections in order. ESP matching (`04-esp-matching.md`) drives provider allocation. Destroyers (`01-deliverability-destroyers.md`) cap how hard you push (2-week ramp, warm-up stays on, multi-provider, domain swap under 2% 7-day reply).
+Work in order. Defaults live in [`07-zs-infra-defaults.md`](07-zs-infra-defaults.md). ESP matching: [`04-esp-matching.md`](04-esp-matching.md). Domain pull/recovery: [`08-domain-health-rotation.md`](08-domain-health-rotation.md).
 
-## Inputs you must collect
+## Inputs
 
-| Input | Meaning |
+| Input | ZS default / source |
 |---|---|
-| Expected monthly sends | Total cold emails planned this month (all clients / campaigns in scope) |
-| Lead ESP mix | % of leads on personal Gmail / Google Workspace / Microsoft business / personal Outlook / custom |
-| Safe sends per inbox / day | Current ZS cap by inbox type (set in ops; do not invent under pressure) |
-| Inboxes per domain | Current packing rule (keep deliverability-safe; do not densify to “save money”) |
-| Active inboxes | Connected, warmed, sending (or ready to send) |
-| Standby inboxes | Warmed buffer not yet carrying primary volume |
-| Domains in ramp | New domains still inside the ~2-week ramp — **not** full usable capacity |
-| Unit costs | Domain cost, inbox cost by provider/type (see `06-providers.md`) |
-| Replenishment lag | Days from order → usable (setup + ramp). Default: treat fresh domains as **+14 days** before full capacity |
-
-Until ZS publishes hard per-inbox daily caps in this repo, mark every capacity number as **assumption** in the forecast output.
+| Client daily minimum | **1,500–2,000 sends / day / client** (bare minimum) |
+| Lead ESP mix | From that client’s TAM — no global %; Outlook-heavy → more M365, Google-heavy → more Google |
+| Safe sends / inbox / day | Google **15**, M365 **15**, SMTP **15–20**, Good enterprise ramp to **~190**, Azure avoid |
+| Inboxes / domain | Google regular **3**, M365 **2–3**, Google subdomain pack **13**, Good enterprise **1** |
+| Domain unit cost | **$14** (.com forecast) |
+| Inbox unit cost | Premium **$3.50**, Inbox Kit **~$3**, Good **~$15** |
+| Replenishment lag | **~17 days** with no standby; **next day** with standby |
+| Sequencer | **PlusVibe** |
 
 ---
 
 ## 1. Current usable sending capacity
 
-Usable capacity is only **active, fully ramped** infra — not standby, not mid-ramp.
+Only **Active, fully ramped** inboxes count. Exclude Ramp, Recovery, and empty Standby (standby is buffer, not primary capacity).
 
 ```
 usable_daily_sends =
-  sum over active inboxes:
-    safe_sends_per_day(inbox_type)
+  sum over active inboxes: safe_sends_per_day(inbox_type)
 
-usable_monthly_sends ≈ usable_daily_sends × sending_days_per_month
+# Examples with ZS defaults
+# regular Google/M365 domain: 3 × 15 = 45/day
+# Google subdomain pack:     13 × 15 = 195/day
+# Good enterprise (full):    1 × 190 = 190/day
 ```
 
-- Exclude domains still in the 2-week ramp (or count them at a reduced ramp schedule if you have one).
-- Exclude paused / recovering / replacement-pending inboxes.
-- Split capacity by **sender type** (Google / M365 / SMTP / Azure) so ESP matching can consume it.
-
-Output:
-
-- Usable daily + monthly sends (total)
-- Usable by sender type
-- Headroom vs expected monthly volume
+Split usable capacity by sender type (Google / M365 / SMTP) for ESP matching.
 
 ---
 
-## 2. Active vs standby infrastructure
+## 2. Active vs standby
 
-| Bucket | Definition | Role |
-|---|---|---|
-| **Active** | Live in campaigns (or assigned to go live this week) | Primary volume |
-| **Standby** | Warmed, healthy, not carrying primary volume | Swap buffer when a domain’s 7-day reply drops under 2%, or when bounce/reputation forces rotation |
-| **Ramp / not ready** | New or recovering | Not usable capacity yet |
+| Bucket | Role |
+|---|---|
+| **Active** | Carrying client volume |
+| **Standby** | Warmed swap buffer for rotation + 2% reply / bounce pulls |
+| **Ramp** | Inside 14-day (or Good ~6-week) ramp — not full capacity |
+| **Recovery** | Bounce/reputation pull — **no cold send for ≥ 7 days** |
 
-Track counts for: domains, inboxes, and sender type (Google / M365 / SMTP / Azure).
-
-Rule of thumb for forecasting: plan standby so a domain swap does not stop sending. If standby is empty, procurement is already late.
+**Target:** always hold standby and rotate about every **2 weeks**.  
+**Current gap:** ZS often has **zero standby** and sends on everything immediately — forecasts must call this out and price the **~17 day** blind spot.
 
 ---
 
-## 3. Expected monthly sending volume
+## 3. Expected sending volume
+
+ZS does not use a single company-wide monthly send number. Plan from:
 
 ```
-expected_monthly_sends = sum of planned campaign volumes in scope
+required_daily_sends =
+  sum over clients: max(client_target_daily, 1500)   # 2000 when that’s the brief
 ```
 
-Also compute:
-
-```
-required_daily_sends ≈ expected_monthly_sends / sending_days_per_month
-```
-
-Compare to usable capacity. If required > usable, you need more infra **or** you cut volume — do not silently over-send.
+Shape by TAM ESP mix before buying. Compare required daily to usable daily. If required > usable, buy or cut — do not over-send.
 
 ---
 
@@ -81,31 +69,34 @@ Compare to usable capacity. If required > usable, you need more infra **or** you
 ```
 send_gap_daily = max(0, required_daily_sends − usable_daily_sends)
 
-additional_inboxes ≈ ceil(send_gap_daily / safe_sends_per_inbox_day)
+# Pick the inbox type you’re buying
+additional_inboxes ≈ ceil(send_gap_daily / safe_sends_per_inbox)
 
-additional_domains ≈ ceil(additional_inboxes / inboxes_per_domain)
+additional_domains ≈ ceil(additional_inboxes / inboxes_per_domain_for_that_setup)
 ```
 
 Then add:
 
-- **Standby top-up** — if standby is below your buffer target, buy that too
-- **Ramp lag** — if volume is needed before +14 days, you need pre-warmed stock or you slip the send plan
-- **ESP-shaped demand** — do not buy only “cheapest” inboxes; buy the sender types the lead mix requires (next section)
+- Standby top-up (if buffer is empty, buy buffer — not only active)
+- Ramp lag (Good enterprise needs ~6 weeks to full 190; regular Google/M365 ~14 days before serious volume)
+- ESP-shaped demand (Outlook TAM ≠ all-Google buy)
+
+Quick client floors at 15/day:
+
+| Daily target | Inboxes needed | Domains @ 3/inbox |
+|---|---|---|
+| 1,500 | 100 | ~34 |
+| 2,000 | 134 | ~45 |
 
 ---
 
 ## 5. Provider allocation (ESP matching)
 
-1. Take expected volume × lead ESP mix → **sends needed per recipient ESP**.
-2. Map each recipient ESP to Best / Also works / Avoid (`04-esp-matching.md`).
-3. Allocate usable + planned buys so Best capacity covers Best demand first.
-4. Flag any planned Azure use that hits an Avoid row — kill it.
-5. Prefer Google where the table allows; never concentrate 100% of volume on one provider.
-
-Output a matrix:
-
-| Recipient ESP | Planned sends | Assigned sender type | Coverage | Gap to buy |
-|---|---|---|---|---|
+1. Break required sends by recipient ESP from the TAM
+2. Assign Best sender type first (`04-esp-matching.md`)
+3. Prefer Google where allowed; add M365 when Microsoft recipients are material (ZS wants this tested)
+4. Reject Azure
+5. Prefer Premium for standard Google/M365; Good Inboxes when the point is high per-inbox Google after ramp
 
 ---
 
@@ -113,71 +104,55 @@ Output a matrix:
 
 ```
 procurement_cost =
-  (new_domains × domain_unit_cost)
-  + (new_inboxes × inbox_unit_cost_by_provider)
-  + setup / pre-warm premiums if any
-  + first-period renewals if billed up front
+  (new_domains × 14)                          # or live quote
+  + (premium_inboxes × 3.50 × months_prepaid)
+  + (inbox_kit × 3.00 × months_prepaid)
+  + (good_inboxes × 15.00 × months_prepaid)
 ```
 
-Break cost by provider (Premium Inboxes / Inbox Kit / Good Inboxes) and by sender type (Google / M365 / SMTP / Azure).
+Always break out by provider and sender type.
 
 ---
 
-## 7. Expected cost per 1,000 delivered emails
-
-Prefer **delivered**, not just sent:
+## 7. Cost per 1,000 delivered
 
 ```
-cost_per_1k_delivered =
-  (period_infra_cost / delivered_emails) × 1000
+delivered_emails ≈ sends × (1 − bounce_rate)
+cost_per_1k_delivered = (period_infra_cost / delivered_emails) × 1000
 ```
 
-Where:
-
-```
-period_infra_cost = inbox renewals + domain renewals + attributed procurement amortized for the period
-delivered_emails = sends × (1 − bounce_rate)   # refine with real delivery/placement when you have it
-```
-
-If you only have sends, label it **cost per 1k sent** and do not call it delivered.
-
-Also report by sender type when mix differs — Azure “cheap” unit cost often loses once Avoid routes and weak placement are priced in.
+Period infra cost = inbox renewals + domain renewals + amortized new buys.  
+If bounce data is missing, label the metric **cost per 1k sent**.
 
 ---
 
-## 8. Replenishment requirements
-
-Replenishment is continuous, not a one-time buy.
-
-Plan for:
+## 8. Replenishment
 
 | Trigger | Action |
 |---|---|
-| Domain 7-day total reply **< 2%** | Swap to standby; order replacement domain/inboxes |
-| Bounce rate **> 2%** (investigate); **~4%** serious | Pause/repair; replace bad data or bad infra as classified |
-| Inbox suspended / fingerprinting / sender bounce cluster | Pull from standby; reorder |
-| Standby below buffer target | Buy before you need it |
-| Volume forecast up next month | Order early enough for **2-week ramp** (or pay for pre-warmed) |
+| New client / volume up | Buy ESP-shaped capacity early enough for ramp |
+| 7-day domain reply **< 2%** | Swap to standby; reorder if buffer thin |
+| Bounce **> 2%/day** or spike | Domain → recovery ≥ 7 days; do not keep sending |
+| Rotation every **2 weeks** | Needs standby or you go dark |
+| No standby today | Expect **~17 days** (1–3 day upload + 14 day warm-up) to usable |
 
 ```
-replenishment_lead_time_days ≈ order_to_setup + ramp_days
+replenishment_lead_time_days =
+  with_standby → ~1
+  without_standby → ~17
 ```
-
-Default ramp_days = **14**. If lead time > when volume is needed, the forecast is already red.
 
 ---
 
 ## Forecast output checklist
 
-Every forecast should state:
+1. Usable capacity (total + by sender type)
+2. Active vs standby vs ramp vs recovery counts
+3. Required daily volume (per client mins) vs capacity
+4. Additional inboxes + domains (ESP-shaped)
+5. Provider allocation (Premium / Good / Inbox Kit — no Azure)
+6. Procurement cost (use ZS unit costs)
+7. Cost per 1k delivered (or sent)
+8. Replenishment lead time and standby gap
 
-1. Current usable capacity (total + by sender type)
-2. Active vs standby vs ramp counts
-3. Expected monthly volume vs capacity (gap)
-4. Additional inboxes + domains to buy (ESP-shaped)
-5. Provider allocation plan (Best-first routing)
-6. Procurement cost
-7. Cost per 1k delivered (or explicitly per 1k sent)
-8. Replenishment / buffer actions and lead times
-
-If any Avoid-route Azure (or non-Google into personal Gmail) appears in the plan, the forecast fails review.
+Fail the forecast if Azure appears, if personal Gmail is routed off Google, or if standby is zero with no buy to fix it.

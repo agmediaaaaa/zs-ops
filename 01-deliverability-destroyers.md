@@ -28,9 +28,9 @@ Warm-up keeps sending behavior stable for the life of the inbox.
 
 ## 5. Ramping a new domain in a few days
 
-Default ramp is **2 weeks**. The goal is stable inbox placement, not fast scaling.
+Default warm-up before serious sending is **~14 days** (Google / M365). Good Inboxes enterprise keeps ramping toward ~190/day over about **6 weeks**. The goal is stable inbox placement, not fast scaling.
 
-**Do:** give new domains ~2 weeks. Do not compress ramp into a few days.
+**Do:** respect the ramp. Do not compress fresh domains into a few days.
 
 ## 6. Running every inbox on 1 provider
 
@@ -57,8 +57,9 @@ They get fixed differently.
 
 ## 9. Letting bounce rate creep past 2%
 
-- **> 2%** → start investigating
+- **> 2% in a day** (or a sharp spike) → domain into **recovery immediately**; **no outreach for at least 7 days**
 - **~4%** → treat as a serious issue
+- Keep warm-up on while recovering; classify hard vs sender bounce before you “fix”
 
 ## 10. Trusting spam placement tests
 

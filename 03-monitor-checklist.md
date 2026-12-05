@@ -15,10 +15,13 @@ Watch these on a schedule. Numbers beat vibes. Placement tests are secondary.
 | Metric | Threshold | Action |
 |---|---|---|
 | 7-day total reply rate | **< 2%** | Swap domain — do not wait for the campaign to die |
-| Bounce rate | **> 2%** | Start investigating |
+| Bounce rate (daily) | **> 2%** | Domain → **recovery immediately**; no outreach ≥ **7 days** |
+| Bounce spike (intra-day) | Sharp jump | Same recovery rule — don’t wait for day close |
 | Bounce rate | **~4%+** | Treat as a serious issue |
 | PCPL (positive / replies) | **< 15–20%** | Offer/angle/targeting — only after placement is healthy |
-| New domain ramp | **~2 weeks** | Default; do not compress into a few days |
+| New domain ramp | **~14 days** warm-up (Good enterprise continues ~**6 weeks** to full) | Do not compress |
+| Rotation | **Every 2 weeks** | Needs standby buffer |
+| Client volume floor | **1,500–2,000 / day** | Size infra to this minimum |
 
 ## Bounce routing
 
@@ -49,13 +52,14 @@ Passing a placement test does **not** prove real-world inboxing. Trust live repl
 ## Weekly pass (minimum)
 
 1. Domain health vs sender health — any hidden decay?
-2. Any domain under 2% 7-day total reply?
-3. Bounce rate over 2% anywhere?
+2. Any domain under 2% 7-day total reply? → swap
+3. Any domain bounce > 2% today (or spike)? → recovery ≥ 7 days
 4. Warm-up still on for live inboxes?
-5. Provider concentration risk?
-6. ESP matching — volume aligned to Best sender types? Any Azure on Avoid rows?
-7. Standby buffer healthy enough for a domain swap without stopping sends?
-8. List quality / bounce mix trending the wrong way?
-9. Only then: offer / copy / angle questions via the diagnostics map
+5. Provider concentration / Azure creeping in?
+6. ESP matching — volume aligned to Best sender types?
+7. Standby buffer ready for swap + **2-week rotation**? (zero standby = red)
+8. Each client at ≥ 1.5k–2k/day capacity?
+9. List quality / bounce mix trending the wrong way?
+10. Only then: offer / copy / angle questions via the diagnostics map
 
-Infrastructure sizing and buy lists live in [`05-infrastructure-forecasting.md`](05-infrastructure-forecasting.md).
+Defaults: [`07-zs-infra-defaults.md`](07-zs-infra-defaults.md). Domain states: [`08-domain-health-rotation.md`](08-domain-health-rotation.md). Buys: [`05-infrastructure-forecasting.md`](05-infrastructure-forecasting.md).
