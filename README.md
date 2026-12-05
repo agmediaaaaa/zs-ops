@@ -5,7 +5,7 @@ Company brain for outbound deliverability, campaign health, and sending infrastr
 ## Read order
 
 1. [`01-deliverability-destroyers.md`](01-deliverability-destroyers.md) — what tanks inbox placement
-2. [`02-reply-rate-diagnostics.md`](02-reply-rate-diagnostics.md) — OOO / reply / PCPL triage
+2. [`02-reply-rate-diagnostics.md`](02-reply-rate-diagnostics.md) — central performance feedback loop (OOO → closes)
 3. [`03-monitor-checklist.md`](03-monitor-checklist.md) — thresholds and weekly watch
 4. [`04-esp-matching.md`](04-esp-matching.md) — sender infra by lead ESP
 5. [`05-infrastructure-forecasting.md`](05-infrastructure-forecasting.md) — capacity, buys, cost
