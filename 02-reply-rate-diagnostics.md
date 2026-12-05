@@ -34,11 +34,11 @@ Infra / list until proven otherwise.
 
 Check:
 
-- Bounce vs 2% daily / ~4% serious (`01` / `03` / `08`)
+- Bounce vs 2% daily / ~4% serious; **any spam complaint** → recovery
 - Hard bounce vs sender bounce
 - Domain-level 7-day reply (**< 2%** → swap domain)
 - List quality / negative signals
-- Warm-up on, provider mix, ESP matching
+- Warm-up on, dual ramp followed (`09`), provider mix, ESP matching
 
 Do **not** rewrite the offer here first.
 
@@ -54,33 +54,21 @@ Check:
 
 ### Good replies + low positive replies
 
-People respond, but not positively. ZS floor: **PCPL (positive / replies) ≥ 15–20%**.
+People respond, but not positively. Look at **positives ÷ human replies** (share of replies that are positive). Separately track **PCPL** (below) for efficiency.
 
 Check:
 
 - Offer angle and positioning
-- ICP fit (right people, wrong pitch still kills positives)
-- Untapped data sources for better-fit segments
+- ICP fit
+- Untapped data sources
 
 ### Good positive replies + few meetings
 
-Interest exists; conversion to booked time fails.
-
-Check:
-
-- CTA clarity and ask size
-- Follow-up speed and sequence after a positive
-- Friction (calendar in email 1 is banned for deliverability — send scheduling **after** they reply)
+Check CTA clarity, follow-up speed, and friction. No calendar links in email 1 — schedule after they reply.
 
 ### Good meetings + poor closes
 
-Outbound did its job. Downstream is the bottleneck.
-
-Check:
-
-- Client sales process / show rate handling
-- Lead qualification vs what was promised in the email
-- Handoff quality (notes, ICP match, urgency)
+Outbound did its job. Review client sales process, qualification, and handoff quality.
 
 ---
 
@@ -90,4 +78,4 @@ Check:
 - **Human replies** — non-OOO replies
 - **Total reply rate** — all replies / sends (use **7-day** for domain swap)
 - **Positive replies** — interested / next-step replies
-- **PCPL** — positive / replies (floor **15–20%** until redefined)
+- **PCPL** — **sends ÷ positive replies** (emails needed per positive). **Lower is better.** Example: 5,000 sends / 5 positives = **PCPL 1,000**

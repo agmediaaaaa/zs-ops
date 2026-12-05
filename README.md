@@ -10,14 +10,17 @@ Company brain for outbound deliverability, campaign health, and sending infrastr
 4. [`04-esp-matching.md`](04-esp-matching.md) — sender infra by lead ESP
 5. [`05-infrastructure-forecasting.md`](05-infrastructure-forecasting.md) — capacity, buys, cost
 6. [`06-providers.md`](06-providers.md) — Premium Inboxes, Inbox Kit, Good Inboxes + ZS prices
-7. [`07-zs-infra-defaults.md`](07-zs-infra-defaults.md) — locked sends/day, packing, volume floors, ramp, costs
-8. [`08-domain-health-rotation.md`](08-domain-health-rotation.md) — domain states, recovery, 2-week rotation
+7. [`07-zs-infra-defaults.md`](07-zs-infra-defaults.md) — locked sends/day, packing, volume floors, costs, PCPL
+8. [`08-domain-health-rotation.md`](08-domain-health-rotation.md) — domain states, recovery, rotation
+9. [`09-warmup-sending-ramp.md`](09-warmup-sending-ramp.md) — dual warm-up ↔ cold ramp after day 14
 
 ## Non-negotiables
 
 - Fix placement before offer/copy
 - Google preferred where the route table allows; **Azure do not buy**
-- Per-client floor **1,500–2,000 sends/day**
-- Bounce **> 2%/day** → domain recovery ≥ 7 days
+- Per-client **dedicated** fleet; floor **1,500–2,000 sends/day**
+- Bounce **> 2%/day** or **any spam complaint** → recovery ≥ 7 days → then Standby
 - 7-day domain reply **< 2%** → swap
-- Keep standby + rotate about every **2 weeks** (current gap: often none)
+- Standby **≥ 50%** of active (ideal **100%**); rotate every **2 weeks**
+- After warm-up: dual ramp — don’t slam 15 cold or stack cold on full warm-up
+- **PCPL** = sends ÷ positives (**lower is better**)

@@ -34,14 +34,16 @@ ZS does not fully run this tracker yet — this SOP is the operating model to im
 | **7-day total reply rate < 2%** | Pull domain from active → standby replacement if available → order replenishment if not |
 | **Bounce > 2% in a day** | Domain → **recovery immediately** |
 | **Sharp bounce spike** (even before a full-day close) | Same — recovery now |
+| **Any spam complaint** | Same — recovery now |
 | Bounce ~**4%+** | Serious — treat as infra/list emergency, not a soft watch |
 
 Recovery rule:
 
 - Stay out of outreach for **at least 7 days**
 - Keep warm-up on
-- Investigate bounce type (hard = data; sender = reputation / DNS / fingerprinting)
-- Only return to Active after the window and signals stabilize
+- Investigate bounce type (hard = data; sender = reputation / DNS / fingerprinting) and complaints
+- After ≥ 7 days, if signals look good → move to **Standby** (not straight back to Active)
+- Promote Standby → Active only when rotation / capacity needs it
 
 ---
 
@@ -49,7 +51,9 @@ Recovery rule:
 
 **Target:** rotate inboxes / domains **every 2 weeks** (every other week).
 
-Why: continuous same-domain pressure burns placement; rotation needs **standby** or you go dark for ~17 days.
+**Standby buffer:** **≥ 50% of active**; **ideal = 100%** so rotation can keep running and extend inbox life.
+
+Why: continuous same-domain pressure burns placement; without standby you go dark ~**17 days** on replacement.
 
 Current gap: ZS often has **no standby** and does not rotate. Closing that gap is part of infra forecasting, not optional hygiene.
 
@@ -74,7 +78,8 @@ Daily ops glance:
 1. Any domain bounce **> 2% today**? → Recovery
 2. Any Active domain **7-day reply < 2%**? → Swap
 3. Standby count enough for next rotation?
-4. Any Recovery domain hitting day 7+ with stable signals? → Candidate to Standby (not straight to full Active)
+4. Any Recovery domain hitting day 7+ with stable signals (and no fresh complaints)? → **Standby**
+5. Standby ≥ **50%** of Active (ideal **100%**)?
 
 ---
 

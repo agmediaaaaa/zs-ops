@@ -8,7 +8,7 @@ Primary suppliers. Pair with ESP matching (`04-esp-matching.md`) and defaults (`
 |---|---|
 | **Google Workspace** | Best default wherever the route table allows |
 | **Microsoft 365** | Best for Microsoft recipients; ZS wants to test this next (not fully tested yet) |
-| **SMTP** | Also-works per route table; plan **15–20/day** |
+| **SMTP** | Not in production today. If needed: **ND Media / ND Inboxes** had decent past results; plan **15–20/day** |
 | **Azure** | Worst in every case ZS has run — **do not buy** |
 
 ## What we actually pay
@@ -36,7 +36,7 @@ Primary suppliers. Pair with ESP matching (`04-esp-matching.md`) and defaults (`
 ## Good Inboxes
 
 - Site: [goodinboxes.com](https://www.goodinboxes.com/)
-- Enterprise Google: start **15–20/day**, ramp over **~6 weeks** to **~190/day**, **1 inbox per domain**
+- Enterprise Google: start **15–20/day**, then **+4–5 every other day** toward **~190/day**, **1 inbox per domain** (provider upload settings; lightly tested)
 - Use when you need high per-inbox Google capacity after ramp — not as a reason to skip ESP matching
 
 ## Buy decision order

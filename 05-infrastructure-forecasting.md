@@ -15,7 +15,10 @@ Work in order. Defaults live in [`07-zs-infra-defaults.md`](07-zs-infra-defaults
 | Domain unit cost | **$14** (.com forecast) |
 | Inbox unit cost | Premium **$3.50**, Inbox Kit **~$3**, Good **~$15** |
 | Replenishment lag | **~17 days** with no standby; **next day** with standby |
+| Standby target | **≥ 50%** of active (ideal **100%**) |
+| Fleet model | **Dedicated per client** |
 | Sequencer | **PlusVibe** |
+| ESP detection | Grokbot / Cursor and/or PlusVibe after upload |
 
 ---
 
@@ -46,8 +49,8 @@ Split usable capacity by sender type (Google / M365 / SMTP) for ESP matching.
 | **Ramp** | Inside 14-day (or Good ~6-week) ramp — not full capacity |
 | **Recovery** | Bounce/reputation pull — **no cold send for ≥ 7 days** |
 
-**Target:** always hold standby and rotate about every **2 weeks**.  
-**Current gap:** ZS often has **zero standby** and sends on everything immediately — forecasts must call this out and price the **~17 day** blind spot.
+**Target:** standby **≥ 50%** of active (ideal **100%**); rotate about every **2 weeks**.  
+**Current gap:** often **zero standby** — forecasts must call this out, buy buffer, and price the **~17 day** blind spot.
 
 ---
 
@@ -77,7 +80,7 @@ additional_domains ≈ ceil(additional_inboxes / inboxes_per_domain_for_that_set
 
 Then add:
 
-- Standby top-up (if buffer is empty, buy buffer — not only active)
+- Standby top-up to **≥ 50%** of active (ideal **100%**) — buy buffer, not only active
 - Ramp lag (Good enterprise needs ~6 weeks to full 190; regular Google/M365 ~14 days before serious volume)
 - ESP-shaped demand (Outlook TAM ≠ all-Google buy)
 
@@ -132,7 +135,7 @@ If bounce data is missing, label the metric **cost per 1k sent**.
 |---|---|
 | New client / volume up | Buy ESP-shaped capacity early enough for ramp |
 | 7-day domain reply **< 2%** | Swap to standby; reorder if buffer thin |
-| Bounce **> 2%/day** or spike | Domain → recovery ≥ 7 days; do not keep sending |
+| Bounce **> 2%/day**, spike, or **any spam complaint** | Domain → recovery ≥ 7 days → then **Standby** if healthy |
 | Rotation every **2 weeks** | Needs standby or you go dark |
 | No standby today | Expect **~17 days** (1–3 day upload + 14 day warm-up) to usable |
 

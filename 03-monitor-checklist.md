@@ -17,11 +17,13 @@ Watch these on a schedule. Numbers beat vibes. Placement tests are secondary.
 | 7-day total reply rate | **< 2%** | Swap domain — do not wait for the campaign to die |
 | Bounce rate (daily) | **> 2%** | Domain → **recovery immediately**; no outreach ≥ **7 days** |
 | Bounce spike (intra-day) | Sharp jump | Same recovery rule — don’t wait for day close |
+| Spam complaint | **Any** | Domain → recovery (same as bounce pull) |
 | Bounce rate | **~4%+** | Treat as a serious issue |
-| PCPL (positive / replies) | **< 15–20%** | Offer/angle/targeting — only after placement is healthy |
-| New domain ramp | **~14 days** warm-up (Good enterprise continues ~**6 weeks** to full) | Do not compress |
-| Rotation | **Every 2 weeks** | Needs standby buffer |
-| Client volume floor | **1,500–2,000 / day** | Size infra to this minimum |
+| PCPL (sends ÷ positives) | Rising / worse vs baseline | Offer/angle/ICP — only after placement is healthy. **Lower is better** (e.g. 1,000 = 1 positive per 1,000 sends) |
+| New domain ramp | **~14 days** warm-up, then dual ramp (`09`) | Do not jump to 15 cold or stack cold on full warm-up |
+| Good enterprise ramp | **+4–5 every other day** from 15–20 toward ~190 | Provider settings; watch health |
+| Rotation | **Every 2 weeks** | Standby **≥ 50%** of active (ideal **100%**) |
+| Client volume floor | **1,500–2,000 / day** | Dedicated fleet per client |
 
 ## Bounce routing
 
@@ -57,9 +59,10 @@ Passing a placement test does **not** prove real-world inboxing. Trust live repl
 4. Warm-up still on for live inboxes?
 5. Provider concentration / Azure creeping in?
 6. ESP matching — volume aligned to Best sender types?
-7. Standby buffer ready for swap + **2-week rotation**? (zero standby = red)
-8. Each client at ≥ 1.5k–2k/day capacity?
-9. List quality / bounce mix trending the wrong way?
-10. Only then: offer / copy / angle questions via the diagnostics map
+7. Standby ≥ **50%** of active (ideal 100%) for swap + **2-week rotation**?
+8. Dual ramp followed on new inboxes (`09`)?
+9. Each client dedicated fleet at ≥ 1.5k–2k/day capacity?
+10. List quality / bounce / complaint mix trending the wrong way?
+11. Only then: offer / copy / angle / PCPL questions via the diagnostics map
 
-Defaults: [`07-zs-infra-defaults.md`](07-zs-infra-defaults.md). Domain states: [`08-domain-health-rotation.md`](08-domain-health-rotation.md). Buys: [`05-infrastructure-forecasting.md`](05-infrastructure-forecasting.md).
+Defaults: [`07-zs-infra-defaults.md`](07-zs-infra-defaults.md). Ramp: [`09-warmup-sending-ramp.md`](09-warmup-sending-ramp.md). Domain states: [`08-domain-health-rotation.md`](08-domain-health-rotation.md).
