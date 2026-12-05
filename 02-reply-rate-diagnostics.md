@@ -36,9 +36,9 @@ Check:
 
 - Bounce vs 2% daily / ~4% serious; **any spam complaint** → recovery
 - Hard bounce vs sender bounce
-- Domain-level 7-day reply (**< 2%** → swap domain)
+- Domain-level 7-day **total** reply including OOO (**< 2%** → swap domain)
 - List quality / negative signals
-- Warm-up on, dual ramp followed (`09`), provider mix, ESP matching
+- Warm-up on; **launch-only** dual ramp followed (`09`) on new inboxes; provider mix (Azure ≠ M365); ESP matching vs live recipient mix
 
 Do **not** rewrite the offer here first.
 
@@ -76,7 +76,7 @@ Outbound did its job. Review client sales process, qualification, and handoff qu
 
 - **OOO** — out-of-office (placement signal when elevated)
 - **Human replies** — non-OOO replies
-- **Total reply rate** — all replies / sends (use **7-day** for domain swap)
+- **Total reply rate** — **all replies including OOO** / sends. The **2%** domain / scale target is this number, **not** human-only. Use **7-day total** for domain swap.
 - **Positive replies** — interested / next-step replies
 - **PCPL** — **sends ÷ positive replies** (emails needed per positive). **Lower is better.**
   - **< 400–500** = exceptionally good

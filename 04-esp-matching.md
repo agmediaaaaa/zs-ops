@@ -5,7 +5,8 @@ ESP matching works. Match sending infrastructure to where the lead’s mailbox r
 ## ZS stance
 
 - **Google is best in every case** where it is allowed by the route table.
-- **Azure is worst in every case** — avoid unless the table explicitly allows it as a budget fallback for Microsoft business only.
+- **Microsoft 365 ≠ Azure.** Real M365 is the preferred Microsoft sender stack. **Azure** (Inbox Kit Outlook MX) is worst in every case ZS has run.
+- **Live ZS fact:** current “Outlook” **sending** accounts in PlusVibe are **Azure**, not M365. Do not call them M365, do not dual-ramp them as Google/M365, and prefer **0 cold** on them.
 - Split volume across providers so one enforcement change cannot kill outbound (see destroyer #6).
 
 ## Route table (source of truth)

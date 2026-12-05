@@ -16,11 +16,11 @@ ESP detection: **Grokbot / Cursor** before send, and/or check ESP in **PlusVibe*
 
 | Inbox type | Safe daily send | Notes |
 |---|---|---|
-| Google (regular / subdomain setup) | **15 / inbox** cold (after dual ramp) | Same cap whether 3-inbox domain or 13-subdomain pack |
-| Microsoft 365 | **15 / inbox** cold | Same as Google for planning |
+| Google (regular / Premium subdomain) | **15 / inbox** cold (**after launch dual ramp**) | Dual ramp is **launch-only** (`09`). Mature healthy Google/PI = **15**, not permanently 5–8 |
+| Microsoft 365 (real M365) | **15 / inbox** cold | Same as Google for planning when we actually buy M365. **Not what ZS Outlook senders are today** |
 | SMTP | **15–20 / inbox** | Not in use today; if used, prefer **ND Media / ND Inboxes** (past decent experience). Plan **15** unless vendor says otherwise |
-| Azure | **≤ 200 / domain / day** total | Cap is domain-level. **Do not buy Azure** |
-| Good Inboxes Google enterprise | Start **15–20**, then **+4–5 every other day** toward **~190** | 1 inbox/domain; provider settings — lightly tested |
+| Azure (Inbox Kit Outlook MX) | **≤ 200 / domain / day** total; prefer **0 cold** | Cap is domain-level. **Do not buy Azure.** ZS “Outlook” sending accounts in PlusVibe today are **Azure**, not M365 — never label or ramp them as M365 |
+| Good Inboxes Google enterprise | **< 14 days = warm only** (no cold). After 14d: start **15–20**, then **+4–5 every other day** toward **~190** | 1 inbox/domain; provider settings — lightly tested |
 
 Cold ramp detail: [`09-warmup-sending-ramp.md`](09-warmup-sending-ramp.md).
 
@@ -30,10 +30,10 @@ Cold ramp detail: [`09-warmup-sending-ramp.md`](09-warmup-sending-ramp.md).
 
 | Setup | Inboxes / domain | Source |
 |---|---|---|
-| Regular Google | **3** | Premium Inboxes (current main fleet) |
+| Regular Google | **3** | When not using subdomain packs |
 | Microsoft 365 | **2–3** (plan **3**) | Not fully tested yet |
-| Google subdomain pack | **13** (each on its own subdomain) | Still **15 cold/day per inbox** after ramp |
-| Good Inboxes enterprise Google | **1** | High send-per-inbox product |
+| Premium Inboxes subdomain pack | **~30 inboxes** across subdomains on one root setup | Still **15 cold/day per inbox** after dual ramp |
+| Good Inboxes enterprise Google | **1** | High send-per-inbox product; under 14 days = warm only |
 
 ---
 
@@ -73,10 +73,11 @@ Empty standby ⇒ **~17 day** replacement lag. Forecast as red.
 
 | Stack | Schedule |
 |---|---|
-| Google / M365 | **~14 days** warm-up, then **dual ramp**: cut warm-up as cold rises (+2 / +2 every other day) until cold **15** and warm-up **20** — see `09` |
-| Good Inboxes enterprise | Start **15–20/day**, **+4–5 every other day** toward **~190** (provider settings) |
+| Google / real M365 | **~14 days** warm-up, then **launch-only dual ramp**: cut warm-up as cold rises (+2 / +2 every other day) until cold **15** and warm-up **20** — see `09`. After that, hold 15/20 |
+| Azure | No Google-style dual ramp. Prefer **0 cold**; if ever used, domain cap **≤ 200/day**. Not interchangeable with M365 |
+| Good Inboxes enterprise | **< 14 days = warm only**. After 14d: start **15–20/day**, **+4–5 every other day** toward **~190** (provider settings) |
 
-Anti-pattern: jump to 15 cold, or add cold without reducing warm-up.
+Anti-pattern: jump to 15 cold, add cold without reducing warm-up at launch, re-dual-ramp mature inboxes, or call Azure “M365/Outlook.”
 
 ---
 
@@ -100,7 +101,7 @@ Anti-pattern: jump to 15 cold, or add cold without reducing warm-up.
 | No standby | **~17 days** (1–3 day upload + 14 day warm-up) |
 | Standby ready | **Next day** |
 
-Pull / buy triggers: 7-day reply **< 2%**, bounce **> 2%/day** or spike, **any spam complaint**, new client 1.5k–2k/day, standby below **50%**.
+Pull / buy triggers: 7-day **total** reply including OOO **< 2%**, bounce **> 2%/day** or spike, **any spam complaint**, new client 1.5k–2k/day, standby below **50%**.
 
 ---
 
@@ -129,8 +130,8 @@ Aim under the sustainable ceiling. Celebrate sub-500. Do not keep pouring volume
 # Regular Google / M365 at 15 cold/day, 3 inboxes/domain
 daily_per_domain ≈ 3 × 15 = 45
 
-# Google subdomain pack
-daily_per_subdomain_domain ≈ 13 × 15 = 195
+# Premium Inboxes subdomain pack
+daily_per_subdomain_setup ≈ 30 × 15 = 450
 
 # Good enterprise at full ramp
 daily_per_enterprise_domain ≈ 1 × 190 = 190

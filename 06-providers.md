@@ -7,9 +7,9 @@ Primary suppliers. Pair with ESP matching (`04-esp-matching.md`) and defaults (`
 | Sender type | Stance |
 |---|---|
 | **Google Workspace** | Best default wherever the route table allows |
-| **Microsoft 365** | Best for Microsoft recipients; ZS wants to test this next (not fully tested yet) |
+| **Microsoft 365** | Best for Microsoft recipients; ZS wants to buy/test **real M365** next (not fully tested yet) |
 | **SMTP** | Not in production today. If needed: **ND Media / ND Inboxes** had decent past results; plan **15–20/day** |
-| **Azure** | Worst in every case ZS has run — **do not buy** |
+| **Azure** | Worst in every case ZS has run — **do not buy**. ZS Inbox Kit “Outlook” senders today **are Azure**, not M365 |
 
 ## What we actually pay
 
@@ -23,7 +23,7 @@ Primary suppliers. Pair with ESP matching (`04-esp-matching.md`) and defaults (`
 ## Premium Inboxes
 
 - Site: [premiuminboxes.com](https://premiuminboxes.com/)
-- Current ZS pattern: Google **subdomain setup** (~13 inboxes / root domain, each on its own subdomain), **15 sends/day per inbox**
+- Current ZS pattern: Google **subdomain setup** (~**30 inboxes** / root setup across subdomains), **15 sends/day per inbox** after dual ramp
 - Also sells M365 at the same **$3.50** — use when we stand up Microsoft-heavy capacity
 - Regular (non-subdomain) Google packing at ZS: **3 inboxes / domain**
 
