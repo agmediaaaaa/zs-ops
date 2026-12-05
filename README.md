@@ -1,11 +1,26 @@
 # ZS Ops — Deliverability & Operational Monitor
 
-Company brain for outbound deliverability and campaign health.
+Company brain for outbound deliverability, campaign health, and sending infrastructure.
 
-When something is off, use this repo in order:
+## Read order
 
 1. [`01-deliverability-destroyers.md`](01-deliverability-destroyers.md) — what tanks inbox placement
-2. [`02-reply-rate-diagnostics.md`](02-reply-rate-diagnostics.md) — how to read OOO / reply / PCPL and what to fix first
-3. [`03-monitor-checklist.md`](03-monitor-checklist.md) — daily/weekly watchlist and hard thresholds
+2. [`02-reply-rate-diagnostics.md`](02-reply-rate-diagnostics.md) — central performance feedback loop (OOO → closes)
+3. [`03-monitor-checklist.md`](03-monitor-checklist.md) — thresholds and weekly watch
+4. [`04-esp-matching.md`](04-esp-matching.md) — sender infra by lead ESP
+5. [`05-infrastructure-forecasting.md`](05-infrastructure-forecasting.md) — capacity, buys, cost
+6. [`06-providers.md`](06-providers.md) — Premium Inboxes, Inbox Kit, Good Inboxes + ZS prices
+7. [`07-zs-infra-defaults.md`](07-zs-infra-defaults.md) — locked sends/day, packing, volume floors, costs, PCPL
+8. [`08-domain-health-rotation.md`](08-domain-health-rotation.md) — domain states, recovery, rotation
+9. [`09-warmup-sending-ramp.md`](09-warmup-sending-ramp.md) — dual warm-up ↔ cold ramp after day 14
 
-Do not rewrite offer or copy until placement and list health are cleared.
+## Non-negotiables
+
+- Fix placement before offer/copy
+- Google preferred where the route table allows; **Azure do not buy**
+- Per-client **dedicated** fleet; floor **1,500–2,000 sends/day**
+- Bounce **> 2%/day** or **any spam complaint** → recovery ≥ 7 days → then Standby
+- 7-day domain reply **< 2%** → swap
+- Standby **≥ 50%** of active (ideal **100%**); rotate every **2 weeks**
+- After warm-up: dual ramp — don’t slam 15 cold or stack cold on full warm-up
+- **PCPL** = sends ÷ positives (**lower is better**): under 400–500 exceptional; up to 1,500–2,000 max sustainable; above 2,000 not sustainable
