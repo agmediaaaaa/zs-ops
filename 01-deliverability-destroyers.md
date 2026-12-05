@@ -1,0 +1,81 @@
+# Things That Destroy Your Deliverability
+
+Hard rules. If a campaign is dying, check these before touching the offer.
+
+## 1. Only watching sender-level numbers
+
+Sender stats hide domain-level decay that tanks a campaign.
+
+**Do:** watch domain-level health every time. Sender numbers alone are not enough.
+
+## 2. Waiting for a campaign to suffer before swapping domains
+
+The 7-day total reply rate already told you to swap the day it dropped under **2%**.
+
+**Do:** swap when the 7-day total reply rate falls under 2%. Do not wait for the whole campaign to collapse.
+
+## 3. Swapping words with synonyms when copy gets fingerprinted
+
+ESPs recognize structure. Synonym swaps do not beat fingerprinting.
+
+**Do:** change the structure of the email when fingerprinting shows up — not just the words.
+
+## 4. Turning warm-up off after launch
+
+Warm-up keeps sending behavior stable for the life of the inbox.
+
+**Do:** leave warm-up on after launch. It is not a pre-launch-only step.
+
+## 5. Ramping a new domain in a few days
+
+Default ramp is **2 weeks**. The goal is stable inbox placement, not fast scaling.
+
+**Do:** give new domains ~2 weeks. Do not compress ramp into a few days.
+
+## 6. Running every inbox on 1 provider
+
+When that provider changes enforcement, outbound stops instead of shifting volume.
+
+**Do:** split sending across providers so one enforcement change cannot kill volume.
+
+## 7. Calendar links and attachments in email 1
+
+More trust friction and worse deliverability.
+
+**Do:** no calendar links or attachments in email 1. Send resources after they reply.
+
+## 8. Treating every bounce the same
+
+- **Hard bounce** → bad data
+- **Sender bounce** → reputation, DNS, or fingerprinting
+
+They get fixed differently.
+
+**Do:** classify bounces before you “fix” anything.
+
+## 9. Letting bounce rate creep past 2%
+
+- **> 2%** → start investigating
+- **~4%** → treat as a serious issue
+
+## 10. Trusting spam placement tests
+
+You can land in the inbox in a test and still get spammed in the real world.
+
+**Do:** use placement tests as a signal, not proof. Real reply/bounce behavior wins.
+
+## 11. Bad lists
+
+Bad lists create more bounces, fewer replies, and more negative signals — all of which hit deliverability.
+
+**Do:** treat list quality as a deliverability input, not just a targeting input.
+
+## 12. Rewriting the offer when total reply rate collapses
+
+Fix order:
+
+1. Inbox placement
+2. Offer
+3. Copy
+
+**Do not** jump to offer/copy while placement is broken.
