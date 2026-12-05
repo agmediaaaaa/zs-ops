@@ -19,7 +19,7 @@ Watch these on a schedule. Numbers beat vibes. Placement tests are secondary.
 | Bounce spike (intra-day) | Sharp jump | Same recovery rule — don’t wait for day close |
 | Spam complaint | **Any** | Domain → recovery (same as bounce pull) |
 | Bounce rate | **~4%+** | Treat as a serious issue |
-| PCPL (sends ÷ positives) | Rising / worse vs baseline | Offer/angle/ICP — only after placement is healthy. **Lower is better** (e.g. 1,000 = 1 positive per 1,000 sends) |
+| PCPL (sends ÷ positives) | **< 400–500** exceptional; **≤ 1,500–2,000** max sustainable; **> 2,000** not sustainable | Offer/angle/ICP — only after placement is healthy. Lower is better |
 | New domain ramp | **~14 days** warm-up, then dual ramp (`09`) | Do not jump to 15 cold or stack cold on full warm-up |
 | Good enterprise ramp | **+4–5 every other day** from 15–20 toward ~190 | Provider settings; watch health |
 | Rotation | **Every 2 weeks** | Standby **≥ 50%** of active (ideal **100%**) |

@@ -111,6 +111,16 @@ Pull / buy triggers: 7-day reply **< 2%**, bounce **> 2%/day** or spike, **any s
 | **PCPL** | **Sends ÷ positive replies** | Lower is better. Example: 5,000 sends / 5 positives = **PCPL 1,000** |
 | Positive rate among replies | Positives ÷ human replies | Used in the feedback loop row “good replies + low positives” — **not** the same as PCPL |
 
+### PCPL bands (locked)
+
+| PCPL | Meaning |
+|---|---|
+| **< 400–500** | Exceptionally good |
+| **≤ 1,500–2,000** | Max sustainable (some offers need more volume / are more aggressive) |
+| **> 2,000** | Not sustainable — fix offer/angle/ICP/targeting (after placement is healthy) |
+
+Aim under the sustainable ceiling. Celebrate sub-500. Do not keep pouring volume when PCPL is above 2,000.
+
 ---
 
 ## Quick capacity formulas

@@ -23,4 +23,4 @@ Company brain for outbound deliverability, campaign health, and sending infrastr
 - 7-day domain reply **< 2%** → swap
 - Standby **≥ 50%** of active (ideal **100%**); rotate every **2 weeks**
 - After warm-up: dual ramp — don’t slam 15 cold or stack cold on full warm-up
-- **PCPL** = sends ÷ positives (**lower is better**)
+- **PCPL** = sends ÷ positives (**lower is better**): under 400–500 exceptional; up to 1,500–2,000 max sustainable; above 2,000 not sustainable

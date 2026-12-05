@@ -78,4 +78,7 @@ Outbound did its job. Review client sales process, qualification, and handoff qu
 - **Human replies** — non-OOO replies
 - **Total reply rate** — all replies / sends (use **7-day** for domain swap)
 - **Positive replies** — interested / next-step replies
-- **PCPL** — **sends ÷ positive replies** (emails needed per positive). **Lower is better.** Example: 5,000 sends / 5 positives = **PCPL 1,000**
+- **PCPL** — **sends ÷ positive replies** (emails needed per positive). **Lower is better.**
+  - **< 400–500** = exceptionally good
+  - **≤ 1,500–2,000** = max sustainable (aggressive offers may sit higher in this band)
+  - **> 2,000** = not sustainable — investigate offer/angle/ICP after placement is clear
